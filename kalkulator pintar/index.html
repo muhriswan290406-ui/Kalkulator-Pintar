@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Pintar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="app-icon">⊕</span>
+        <span class="app-title">CalcAI</span>
+        <span class="app-badge">NLP</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="btnHistory" title="Riwayat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button class="icon-btn" id="btnNLP" title="Mode NLP" class="active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnCurrency" title="Konversi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN LAYOUT ===== -->
+    <div class="main-layout">
+
+      <!-- ===== CALCULATOR PANEL ===== -->
+      <div class="calculator-panel">
+
+        <!-- NLP Input -->
+        <div class="nlp-bar" id="nlpBar">
+          <div class="nlp-indicator">
+            <span class="nlp-dot"></span>
+            <span class="nlp-label">NLP</span>
+          </div>
+          <input type="text" id="nlpInput" class="nlp-input" placeholder="Ketik soal cerita… cth: 'Ani punya 15 apel, diberi 10 lagi. Berapa totalnya?'" autocomplete="off" />
+          <button class="nlp-send" id="nlpSend">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+
+        <!-- Display -->
+        <div class="display-wrapper">
+          <div class="display-expression" id="displayExpr"></div>
+          <div class="display-result" id="displayResult">0</div>
+          <div class="display-nlp-feedback" id="nlpFeedback"></div>
+        </div>
+
+        <!-- AI Answer Panel -->
+        <div class="ai-answer-panel" id="aiAnswerPanel" style="display:none;">
+          <div class="ai-answer-header">
+            <span class="ai-answer-icon">🤖</span>
+            <span class="ai-answer-label">Jawaban CalcAI</span>
+            <button class="ai-answer-close" id="aiAnswerClose">✕</button>
+          </div>
+          <div class="ai-answer-body" id="aiAnswerBody"></div>
+        </div>
+
+        <!-- Mode row -->
+        <div class="mode-strip">
+          <button class="mode-chip active" id="btnDeg" data-mode="deg">DEG</button>
+          <button class="mode-chip" id="btnRad" data-mode="rad">RAD</button>
+          <button class="mode-chip" id="btn2nd" data-action="2nd">2nd</button>
+          <div class="mem-status" id="memStatus"></div>
+        </div>
+
+        <!-- Buttons grid -->
+        <div class="btn-grid">
+
+          <!-- Row 1 -->
+          <button class="calc-btn fn" data-action="(">(</button>
+          <button class="calc-btn fn" data-action=")">)</button>
+          <button class="calc-btn fn" data-action="10x" data-alt="log10">10<sup>x</sup></button>
+          <button class="calc-btn mem" data-action="mc">mc</button>
+          <button class="calc-btn mem" data-action="m+">m+</button>
+          <button class="calc-btn mem" data-action="m-">m−</button>
+          <button class="calc-btn mem" data-action="mr">mr</button>
+
+          <!-- Row 2 -->
+          <button class="calc-btn fn" data-action="inv" data-alt="inv">1/x</button>
+          <button class="calc-btn fn" data-action="sq" data-alt="sq">x²</button>
+          <button class="calc-btn fn" data-action="cube" data-alt="cube">x³</button>
+          <button class="calc-btn fn" data-action="pow" data-alt="pow">x<sup>y</sup></button>
+          <button class="calc-btn control" data-action="AC">AC</button>
+          <button class="calc-btn control" data-action="del">⌫</button>
+          <button class="calc-btn control" data-action="sign">+/−</button>
+          <button class="calc-btn op" data-action="÷">÷</button>
+
+          <!-- Row 3 -->
+          <button class="calc-btn fn" data-action="fact" data-alt="fact">x!</button>
+          <button class="calc-btn fn" data-action="sqrt" data-alt="sqrt">√</button>
+          <button class="calc-btn fn" data-action="nthroot" data-alt="nthroot"><sup>y</sup>√x</button>
+          <button class="calc-btn fn" data-action="lg" data-alt="lg">lg</button>
+          <button class="calc-btn digit" data-action="7">7</button>
+          <button class="calc-btn digit" data-action="8">8</button>
+          <button class="calc-btn digit" data-action="9">9</button>
+          <button class="calc-btn op" data-action="×">×</button>
+
+          <!-- Row 4 -->
+          <button class="calc-btn fn" data-action="sin" data-alt="asin">sin</button>
+          <button class="calc-btn fn" data-action="cos" data-alt="acos">cos</button>
+          <button class="calc-btn fn" data-action="tan" data-alt="atan">tan</button>
+          <button class="calc-btn fn" data-action="ln" data-alt="ln">ln</button>
+          <button class="calc-btn digit" data-action="4">4</button>
+          <button class="calc-btn digit" data-action="5">5</button>
+          <button class="calc-btn digit" data-action="6">6</button>
+          <button class="calc-btn op minus" data-action="−">−</button>
+
+          <!-- Row 5 -->
+          <button class="calc-btn fn" data-action="sinh" data-alt="asinh">sinh</button>
+          <button class="calc-btn fn" data-action="cosh" data-alt="acosh">cosh</button>
+          <button class="calc-btn fn" data-action="tanh" data-alt="atanh">tanh</button>
+          <button class="calc-btn fn" data-action="ex" data-alt="ex">e<sup>x</sup></button>
+          <button class="calc-btn digit" data-action="1">1</button>
+          <button class="calc-btn digit" data-action="2">2</button>
+          <button class="calc-btn digit" data-action="3">3</button>
+          <button class="calc-btn op" data-action="+">+</button>
+
+          <!-- Row 6 -->
+          <button class="calc-btn fn" data-action="EE" data-alt="EE">EE</button>
+          <button class="calc-btn fn" data-action="pi" data-alt="pi">π</button>
+          <button class="calc-btn fn" data-action="rand" data-alt="rand">Rand</button>
+          <button class="calc-btn fn" data-action="percent" data-alt="percent">%</button>
+          <button class="calc-btn digit" data-action="0">0</button>
+          <button class="calc-btn digit" data-action=".">.</button>
+          <button class="calc-btn equals" data-action="=">=</button>
+
+        </div>
+      </div>
+
+      <!-- ===== HISTORY PANEL ===== -->
+      <div class="history-panel" id="historyPanel">
+        <div class="history-header">
+          <span class="history-title">Riwayat</span>
+          <button class="history-clear" id="clearHistory">Hapus Semua</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p>Belum ada riwayat</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-layout -->
+  </div><!-- /app-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
